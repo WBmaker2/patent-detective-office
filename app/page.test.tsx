@@ -1,0 +1,62 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import Home from "./page";
+
+describe("student activity", () => {
+  it("starts with clear fictional and legal boundaries", () => {
+    render(<Home />);
+    expect(screen.getByRole("heading", { name: "특허 탐정사무소" })).toBeVisible();
+    expect(screen.getByText("가상 발명품 비교 연구실")).toBeVisible();
+    expect(screen.getByText(/법적 특허·침해 판정이 아니에요/)).toBeVisible();
+  });
+
+  it("moves from the introduction into the tutorial observation", async () => {
+    const user = userEvent.setup();
+    render(<Home />);
+    await user.click(screen.getByRole("button", { name: "비교 활동 시작하기" }));
+    expect(screen.getByRole("heading", { level: 1, name: /칸을 바꾸는 연필 정리통/ })).toBeVisible();
+    expect(screen.getByRole("region", { name: "가상 발명품 A 자료" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "가상 발명품 B 자료" })).toBeVisible();
+  });
+
+  it("opens the update history as an accessible dialog", async () => {
+    const user = userEvent.setup();
+    render(<Home />);
+    await user.click(screen.getByRole("button", { name: "업데이트 내역 열기" }));
+    expect(screen.getByRole("dialog", { name: "업데이트 내역" })).toBeVisible();
+    expect(screen.getByText("2026-07-17")).toBeVisible();
+  });
+
+  it("closes an information dialog with Escape", async () => {
+    const user = userEvent.setup();
+    render(<Home />);
+    await user.click(screen.getByRole("button", { name: "업데이트 내역 열기" }));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog", { name: "업데이트 내역" })).not.toBeInTheDocument();
+  });
+
+  it("completes the tutorial through the evidence range record", async () => {
+    const user = userEvent.setup();
+    render(<Home />);
+    await user.click(screen.getByRole("button", { name: "비교 활동 시작하기" }));
+    await user.click(screen.getByRole("button", { name: "공통점 찾기" }));
+    await user.click(screen.getByRole("radio", { name: /여러 물건을 칸으로 나누어 정리해요/ }));
+    await user.click(screen.getByRole("button", { name: "다음 단계" }));
+    await user.click(screen.getByRole("radio", { name: /A는 고정, B는 홈에 끼워 옮겨요/ }));
+    await user.click(screen.getByRole("button", { name: "다음 단계" }));
+    await user.click(screen.getByRole("radio", { name: /학용품 길이에 맞춰 칸 너비를 바꿀 수 있었어요/ }));
+    await user.click(screen.getByRole("button", { name: "다음 단계" }));
+
+    const alsoSeen = screen.getAllByRole("button", { name: "추가 비교품에도 있어요" });
+    const notSeen = screen.getAllByRole("button", { name: "이 사건 자료에서는 아직 못 봤어요" });
+    const insufficient = screen.getAllByRole("button", { name: "자료가 부족해 아직 몰라요" });
+    await user.click(alsoSeen[0]);
+    await user.click(notSeen[1]);
+    await user.click(insufficient[2]);
+    await user.click(screen.getByRole("button", { name: "비교 기록서 만들기" }));
+
+    expect(screen.getByRole("heading", { level: 2, name: /칸을 바꾸는 연필 정리통/ })).toBeVisible();
+    expect(screen.getByText(/이 기록만으로 특허 가능성이나 침해 여부는 판단할 수 없어요/)).toBeVisible();
+  });
+});

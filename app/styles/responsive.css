@@ -1,0 +1,53 @@
+@media (max-width: 1050px) {
+  .app-header { flex-wrap: wrap; }
+  .current-case { order: 3; width: 100%; }
+  .intro-hero { grid-template-columns: 1fr; }
+  .intro-copy::after { display: none; }
+  .dossier-preview { margin: 0 28px 28px; }
+  .principle-grid { grid-template-columns: 1fr; }
+  .case-heading-row { display: block; }
+  .stage-track { justify-content: flex-start; margin-top: 18px; }
+  .invention-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .app-header { min-height: auto; padding: 15px 18px; gap: 14px; }
+  .brand-mark { width: 44px; height: 44px; }
+  .brand-title { font-size: 23px; }
+  .brand-subtitle { font-size: 13px; }
+  .utility-nav { width: 100%; }
+  .utility-button { flex: 1; padding: 8px 10px; }
+  .current-case { display: none; }
+  .intro-main, .workspace-main { width: min(100% - 24px, 1480px); }
+  .intro-main { padding-top: 18px; }
+  .intro-copy { padding: 30px 24px; }
+  .dossier-preview { margin: 0 12px 12px; padding: 66px 18px 24px; }
+  .dossier-preview::before { inset: 42px 8px 8px; }
+  .folder-tab { left: 22px; }
+  .principle { padding: 18px; }
+  .case-heading-row h1 { font-size: 29px; }
+  .stage-track li { grid-template-columns: 30px; font-size: 0; }
+  .observe-stage, .choice-sheet, .reference-layout, .record-sheet { padding: 22px 17px; border-radius: 18px; }
+  .invention-panel, .invention-panel.compact { display: block; padding: 17px; }
+  .invention-heading { display: block; }
+  .invention-heading h3 { margin-top: 9px; }
+  .parts-diagram { grid-template-columns: 1fr; }
+  .evidence-list div { grid-template-columns: 1fr; gap: 2px; }
+  .scope-bar { display: block; }
+  .scope-bar strong { display: block; }
+  .status-buttons { grid-template-columns: 1fr; }
+  .record-stamp { position: static; width: max-content; margin: 0 0 18px auto; }
+  .record-list div { grid-template-columns: 1fr; }
+  .step-actions { flex-direction: column-reverse; }
+  .step-actions button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+@media (forced-colors: active) {
+  .choice-card.selected, .status-buttons button.selected { outline: 4px solid Highlight; }
+  .shape { forced-color-adjust: none; }
+}

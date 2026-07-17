@@ -1,0 +1,20 @@
+:root {
+  --ink: #102f4f;
+  --ink-soft: #3c5267;
+  --paper: #fffaf0;
+  --paper-deep: #f5ead2;
+  --white: #fffefb;
+  --teal: #087f83;
+  --teal-light: #d8f1ee;
+  --orange: #d96335;
+  --orange-light: #fff0e7;
+  --blue-line: #9ab5c8;
+  --border: #d5c8ad;
+  --success: #136f50;
+  --shadow: 0 16px 36px rgba(21, 45, 64, 0.12);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --font-sans: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-serif: "Nanum Myeongjo", "AppleMyungjo", serif;
+}

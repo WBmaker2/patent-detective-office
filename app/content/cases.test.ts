@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { PATENT_CASES } from "./cases";
+
+const prohibitedVerdicts = /특허 합격|침해했|베꼈|모방품|유사도\s*\d/;
+
+describe("fictional case bank", () => {
+  it("contains one tutorial and three main cases", () => {
+    expect(PATENT_CASES).toHaveLength(4);
+    expect(PATENT_CASES.filter((item) => item.kind === "tutorial")).toHaveLength(1);
+  });
+
+  it("keeps every case to exactly three fictional inventions", () => {
+    for (const caseData of PATENT_CASES) {
+      expect(caseData.inventions.map((item) => item.role)).toEqual(["A", "B", "C"]);
+      expect(caseData.inventions.every((item) => item.fictional)).toBe(true);
+    }
+  });
+
+  it("never stores a legal verdict in student content", () => {
+    expect(JSON.stringify(PATENT_CASES)).not.toMatch(prohibitedVerdicts);
+  });
+
+  it("offers all three reference evidence states", () => {
+    const statuses = new Set(
+      PATENT_CASES.flatMap((item) => item.referencePrompts.map((prompt) => prompt.status)),
+    );
+    expect(statuses).toEqual(new Set(["also-seen", "not-seen-in-set", "insufficient"]));
+  });
+});
