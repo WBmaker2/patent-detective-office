@@ -25,7 +25,8 @@ describe("student activity", () => {
     render(<Home />);
     await user.click(screen.getByRole("button", { name: "업데이트 내역 열기" }));
     expect(screen.getByRole("dialog", { name: "업데이트 내역" })).toBeVisible();
-    expect(screen.getByText("2026-07-17")).toBeVisible();
+    expect(screen.getByText("버전 1.1.0")).toBeVisible();
+    expect(screen.getAllByText("2026-07-17")).toHaveLength(2);
   });
 
   it("closes an information dialog with Escape", async () => {

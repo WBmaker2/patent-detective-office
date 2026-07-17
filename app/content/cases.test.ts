@@ -26,4 +26,16 @@ describe("fictional case bank", () => {
     );
     expect(statuses).toEqual(new Set(["also-seen", "not-seen-in-set", "insufficient"]));
   });
+
+  it("provides a distinct educational illustration and alt text for every invention", () => {
+    const inventions = PATENT_CASES.flatMap((item) => item.inventions);
+    const imagePaths = inventions.map((item) => item.imagePath);
+
+    expect(new Set(imagePaths).size).toBe(inventions.length);
+    for (const invention of inventions) {
+      expect(invention.imagePath).toMatch(/^\/inventions\/[a-z0-9-]+\.jpg$/);
+      expect(invention.imageAlt.length).toBeGreaterThan(20);
+      expect(invention.imageAlt).toContain(invention.name);
+    }
+  });
 });

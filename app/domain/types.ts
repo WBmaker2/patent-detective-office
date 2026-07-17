@@ -15,7 +15,8 @@ export interface Invention {
   parts: string[];
   operation: string[];
   observations: string[];
-  diagramStyle: "divider" | "cap" | "hook" | "clip";
+  imagePath: string;
+  imageAlt: string;
 }
 
 export interface EvidenceOption {
