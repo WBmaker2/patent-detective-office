@@ -11,6 +11,8 @@ describe("CompletionScreen", () => {
 
     expect(screen.getByRole("heading", { name: "네 사건의 비교를 모두 마쳤어요!" })).toBeVisible();
     expect(screen.getByText("4개 사건 완료")).toBeVisible();
+    expect(screen.getByText(/하려는 일·부품·쓰는 방법/)).toBeVisible();
+    expect(screen.getByText(/진짜 특허인지/)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "처음부터 다시 탐구하기" }));
     expect(onRestart).toHaveBeenCalledOnce();
   });

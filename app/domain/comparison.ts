@@ -9,6 +9,7 @@ export function evaluateChoice(
   selectedId: string,
   supportedId: string,
   supportedMessage = "두 자료에서 모두 확인했어요.",
+  reviewMessage = "같은 종류의 자료를 한 번 더 나란히 살펴보세요.",
 ): ChoiceFeedback {
   if (selectedId === supportedId) {
     return { supported: true, message: supportedMessage };
@@ -16,7 +17,7 @@ export function evaluateChoice(
 
   return {
     supported: false,
-    message: "좋은 관찰이에요. 두 발명품의 같은 종류 자료를 한 번 더 나란히 살펴보세요.",
+    message: reviewMessage,
   };
 }
 
@@ -25,16 +26,16 @@ export function buildScopeSentence(
   status: ReferenceStatus,
 ): string {
   if (status === "also-seen") {
-    return `추가 비교품 C에도 ${label} 특징이 있어요.`;
+    return `C에서도 확인했어요: ${label}.`;
   }
   if (status === "insufficient") {
-    return `${label}에 관한 자료가 부족해서 같은지 다른지 아직 몰라요.`;
+    return `자료가 없어서 아직 몰라요: ${label}.`;
   }
-  return `이 사건 자료에서는 ${label} 특징을 아직 보지 못했어요.`;
+  return `C에서는 못 찾았어요: ${label}.`;
 }
 
 export const REFERENCE_LABELS: Record<ReferenceStatus, string> = {
-  "also-seen": "추가 비교품에도 있어요",
-  "not-seen-in-set": "이 사건 자료에서는 아직 못 봤어요",
-  insufficient: "자료가 부족해 아직 몰라요",
+  "also-seen": "C에도 있어요",
+  "not-seen-in-set": "C에서는 못 찾았어요",
+  insufficient: "자료가 없어서 아직 몰라요",
 };

@@ -34,13 +34,14 @@ describe("ReferenceStep", () => {
     const pencilWidth = screen.getByRole("group", { name: /연필 길이에 맞춘 칸 너비/ });
     const spring = screen.getByRole("group", { name: /내부 스프링/ });
 
-    await user.click(within(movingDivider).getByRole("button", { name: "자료가 부족해 아직 몰라요" }));
-    await user.click(within(pencilWidth).getByRole("button", { name: "이 사건 자료에서는 아직 못 봤어요" }));
-    await user.click(within(spring).getByRole("button", { name: "자료가 부족해 아직 몰라요" }));
+    await user.click(within(movingDivider).getByRole("button", { name: "자료가 없어서 아직 몰라요" }));
+    await user.click(within(pencilWidth).getByRole("button", { name: "C에서는 못 찾았어요" }));
+    await user.click(within(spring).getByRole("button", { name: "자료가 없어서 아직 몰라요" }));
     expect(screen.getByRole("button", { name: "비교 기록서 만들기" })).toBeDisabled();
+    expect(screen.getByText("3개 중 2개 확인")).toBeVisible();
 
-    await user.click(within(movingDivider).getByRole("button", { name: "추가 비교품에도 있어요" }));
+    await user.click(within(movingDivider).getByRole("button", { name: "C에도 있어요" }));
     expect(screen.getByRole("button", { name: "비교 기록서 만들기" })).toBeEnabled();
-    expect(screen.getByText("확인한 근거 3 / 3")).toBeVisible();
+    expect(screen.getByText("3개 중 3개 확인")).toBeVisible();
   });
 });

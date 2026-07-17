@@ -37,6 +37,9 @@
   .evidence-list div { grid-template-columns: 1fr; gap: 2px; }
   .scope-bar { display: block; }
   .scope-bar strong { display: block; }
+  .evidence-review-heading { display: grid; }
+  .evidence-review-row { grid-template-columns: 1fr; }
+  .evidence-review-row > strong { padding-bottom: 5px; border-bottom: 1px dashed #a9bdc7; }
   .status-buttons { grid-template-columns: 1fr; }
   .reference-progress { grid-template-columns: 1fr; gap: 10px; }
   .record-stamp { position: static; width: max-content; margin: 0 0 18px auto; }

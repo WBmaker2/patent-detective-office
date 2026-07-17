@@ -38,4 +38,14 @@ describe("fictional case bank", () => {
       expect(invention.imageAlt).toContain(invention.name);
     }
   });
+
+  it("gives every choice step a short evidence review and a concrete retry message", () => {
+    for (const caseData of PATENT_CASES) {
+      for (const group of [caseData.shared, caseData.difference, caseData.effect]) {
+        expect(group.evidenceReview.length).toBeGreaterThan(0);
+        expect(group.evidenceReview.every((row) => row.label && row.a && row.b)).toBe(true);
+        expect(group.reviewMessage).toMatch(/다시 보세요/);
+      }
+    }
+  });
 });

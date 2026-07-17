@@ -39,6 +39,18 @@
 .evidence-list dd { margin: 0; font-size: 16px; }
 .scope-bar { margin-top: 20px; display: flex; gap: 12px; padding: 14px 18px; border: 1.5px solid #88a9c2; border-radius: 12px; background: #edf6fa; }
 .choice-sheet { width: min(980px, 100%); margin: 0 auto; }
+.task-label { width: max-content; margin: 22px 0 6px; padding: 5px 10px; border-radius: 999px; background: var(--teal-light); color: var(--teal); font-size: 14px; font-weight: 900; }
+.evidence-review { margin-top: 22px; overflow: hidden; border: 1.5px solid #8ca9bb; border-radius: 14px; background: #f3f8fa; }
+.evidence-review-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 13px 16px; background: #dcecf1; }
+.evidence-review-heading strong { font-size: 17px; }
+.evidence-review-heading span { color: var(--ink-soft); font-size: 14px; }
+.evidence-review-rows { display: grid; }
+.evidence-review-row { display: grid; grid-template-columns: minmax(110px, .7fr) 1fr 1fr; gap: 12px; align-items: stretch; padding: 12px 16px; }
+.evidence-review-row + .evidence-review-row { border-top: 1px solid #c8d9e1; }
+.evidence-review-row > strong { align-self: center; color: var(--teal); font-size: 15px; }
+.evidence-review-row p { display: grid; grid-template-columns: 28px 1fr; gap: 8px; margin: 0; }
+.evidence-review-row p span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; background: var(--ink); color: white; font-size: 13px; font-weight: 900; }
+.evidence-review-row p:last-child span { background: var(--orange); }
 .choice-list { display: grid; gap: 12px; margin-top: 22px; }
 .choice-card { width: 100%; display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; padding: 17px 18px; border: 2px solid var(--border); border-radius: 14px; background: var(--white); color: var(--ink); text-align: left; cursor: pointer; }
 .choice-card:hover, .choice-card.selected { border-color: var(--teal); background: #f1fbfa; }
@@ -49,6 +61,8 @@
 .choice-card strong, .choice-card small { display: block; }
 .choice-card strong { font-size: 18px; }
 .choice-card small { margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
+.choice-state { display: inline-block; margin-top: 9px; padding: 4px 8px; border-radius: 6px; background: #f7d7c9; color: #803b20; font-size: 13px; font-weight: 900; }
+.choice-card.supported .choice-state { background: #cdebdc; color: #17593c; }
 .feedback-box { min-height: 58px; margin-top: 18px; padding: 14px 17px; border-left: 5px solid var(--orange); background: var(--orange-light); }
 .feedback-box.supported { border-color: var(--success); background: #e9f6ef; }
 .reference-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 22px; }

@@ -26,7 +26,8 @@ test("server-renders the patent detective learning app", async () => {
   assert.match(html, /<title>특허 탐정사무소 \| 가상 발명품 비교 연구실<\/title>/i);
   assert.match(html, /특허 탐정사무소/);
   assert.match(html, /비교 활동 시작하기/);
-  assert.match(html, /법적 특허·침해 판정이 아니에요/);
+  assert.match(html, /진짜 특허를 판정하는 활동은 아니에요/);
+  assert.match(html, /초등 3~4학년/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/);
 });
 

@@ -25,9 +25,17 @@ export interface EvidenceOption {
   detail: string;
 }
 
+export interface EvidenceReviewRow {
+  label: string;
+  a: string;
+  b: string;
+}
+
 export interface ChoiceGroup {
   question: string;
   hint: string;
+  evidenceReview: EvidenceReviewRow[];
+  reviewMessage: string;
   options: EvidenceOption[];
   supportedId: string;
   supportedMessage: string;

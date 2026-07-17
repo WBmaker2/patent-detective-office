@@ -21,9 +21,9 @@ export function ReferenceStep({ invention, prompts, values, onChange, onNext, on
   return (
     <section className="reference-layout" aria-labelledby="reference-title">
       <div className="reference-intro">
-        <p className="step-kicker">4 · 추가 자료로 범위 넓히기</p>
+        <p className="step-kicker">5 · 새 자료 C 살펴보기</p>
         <h2 id="reference-title" data-step-heading tabIndex={-1}>비교 자료가 하나 더 생겼어요.</h2>
-        <p>처음 기록을 틀렸다고 지우지 않아요. C까지 본 뒤 더 정확한 범위 문장을 덧붙여요.</p>
+        <p>처음 쓴 답을 지울 필요는 없어요. C를 보고 더 정확하게 고쳐요.</p>
       </div>
       <InventionPanel invention={invention} compact />
       <div className="reference-prompts">
@@ -53,7 +53,7 @@ export function ReferenceStep({ invention, prompts, values, onChange, onNext, on
                 <p className={`scope-sentence ${selected === prompt.status ? "supported" : "review"}`} aria-live="polite">
                   {selected === prompt.status
                     ? buildScopeSentence(prompt.label, selected)
-                    : "아직 기록서에 넣지 않아요. 위의 C 자료가 이 결론을 뒷받침하는지 한 번 더 확인해 보세요."}
+                    : "아직 기록서에 넣지 않아요. 위의 C 자료를 다시 보세요."}
                 </p>
               ) : null}
             </fieldset>
@@ -62,13 +62,13 @@ export function ReferenceStep({ invention, prompts, values, onChange, onNext, on
       </div>
       <div className={`reference-progress ${complete ? "complete" : ""}`} role="status" aria-live="polite">
         <div>
-          <strong>확인한 근거 {supportedCount} / {prompts.length}</strong>
-          <span>{complete ? "모든 근거를 확인했어요." : "C 자료와 맞는 문장을 찾아보세요."}</span>
+          <strong>{prompts.length}개 중 {supportedCount}개 확인</strong>
+          <span>{complete ? "모든 근거를 확인했어요." : "C 자료에서 맞는 답을 찾아보세요."}</span>
         </div>
-        <progress value={supportedCount} max={prompts.length} aria-label="추가 자료 근거 확인 진행률" />
+        <progress value={supportedCount} max={prompts.length} aria-label="C 자료 확인 진행률" />
       </div>
       <div className="step-actions">
-        <button type="button" className="secondary-button" onClick={onBack}>이전 비교로</button>
+        <button type="button" className="secondary-button" onClick={onBack}>결과로 돌아가기</button>
         <button type="button" className="primary-button" disabled={!complete} onClick={onNext}>비교 기록서 만들기</button>
       </div>
     </section>

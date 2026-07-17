@@ -11,13 +11,13 @@ describe("comparison rules", () => {
 
   it("keeps not-seen language inside the case evidence boundary", () => {
     expect(buildScopeSentence("회전 고리", "not-seen-in-set")).toBe(
-      "이 사건 자료에서는 회전 고리 특징을 아직 보지 못했어요.",
+      "C에서는 못 찾았어요: 회전 고리.",
     );
   });
 
   it("accepts uncertainty as a normal evidence result", () => {
     expect(buildScopeSentence("내부 스프링", "insufficient")).toBe(
-      "내부 스프링에 관한 자료가 부족해서 같은지 다른지 아직 몰라요.",
+      "자료가 없어서 아직 몰라요: 내부 스프링.",
     );
   });
 });

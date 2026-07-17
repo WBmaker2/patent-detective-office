@@ -1,5 +1,11 @@
 export const CHANGELOG = [
   {
+    date: "2026-07-18",
+    version: "1.3.0",
+    summary:
+      "3~4학년이 이해하기 쉬운 말로 바꾸고, 문제 화면에서 A와 B의 근거를 바로 다시 볼 수 있게 했어요.",
+  },
+  {
     date: "2026-07-17",
     version: "1.2.0",
     summary:

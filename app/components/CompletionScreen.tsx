@@ -4,9 +4,9 @@ interface CompletionScreenProps {
 }
 
 const LEARNINGS = [
-  "목적이 같아도 부품과 작동 방법은 다를 수 있어요.",
-  "새로운 점을 말할 때는 어떤 자료와 비교했는지 함께 밝혀요.",
-  "자료가 부족하면 억지로 판단하지 않고 ‘아직 몰라요’라고 기록해요.",
+  "하려는 일이 같아도 부품은 다를 수 있어요.",
+  "어떤 자료를 비교했는지 함께 써요.",
+  "자료가 없으면 ‘아직 몰라요’라고 써요.",
 ];
 
 export function CompletionScreen({ completedCases, onRestart }: CompletionScreenProps) {
@@ -20,7 +20,7 @@ export function CompletionScreen({ completedCases, onRestart }: CompletionScreen
         </h1>
         <p className="completion-count">{completedCases}개 사건 완료</p>
         <p className="completion-summary">
-          발명품의 겉모습만 보지 않고, 목적·부품·사용 방법과 자료의 범위를 근거로 살펴봤어요.
+          겉모습만 보지 않았어요. 하려는 일·부품·쓰는 방법·해 본 결과를 함께 봤어요.
         </p>
 
         <div className="completion-learning">
@@ -32,7 +32,7 @@ export function CompletionScreen({ completedCases, onRestart }: CompletionScreen
 
         <div className="completion-boundary">
           <strong>마지막 확인</strong>
-          <p>이 활동은 가상 자료 비교 연습이며 실제 특허 가능성이나 침해 여부를 판단하지 않아요.</p>
+          <p>이 활동만으로 진짜 특허인지, 다른 특허를 따라 했는지 알 수 없어요.</p>
         </div>
 
         <button type="button" className="primary-button" onClick={onRestart}>
