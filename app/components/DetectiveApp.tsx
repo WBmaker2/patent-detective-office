@@ -5,19 +5,19 @@ import { CHANGELOG } from "../content/changelog";
 import { PATENT_CASES } from "../content/cases";
 import { AppHeader } from "./AppHeader";
 import { CaseWorkspace } from "./CaseWorkspace";
+import { CompletionScreen } from "./CompletionScreen";
 import { InfoDialog } from "./InfoDialog";
 import { IntroScreen } from "./IntroScreen";
 
 export function DetectiveApp() {
-  const [started, setStarted] = useState(false);
+  const [view, setView] = useState<"intro" | "cases" | "complete">("intro");
   const [caseIndex, setCaseIndex] = useState(0);
   const [dialog, setDialog] = useState<"guide" | "history" | null>(null);
   const caseData = PATENT_CASES[caseIndex];
 
   const completeCase = () => {
     if (caseIndex === PATENT_CASES.length - 1) {
-      setStarted(false);
-      setCaseIndex(0);
+      setView("complete");
       return;
     }
     setCaseIndex((current) => current + 1);
@@ -25,12 +25,13 @@ export function DetectiveApp() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">본문으로 바로가기</a>
       <AppHeader
         onGuide={() => setDialog("guide")}
         onHistory={() => setDialog("history")}
-        caseLabel={started ? caseData.title : undefined}
+        caseLabel={view === "cases" ? caseData.title : undefined}
       />
-      {started ? (
+      {view === "cases" ? (
         <CaseWorkspace
           key={caseData.id}
           caseData={caseData}
@@ -38,9 +39,17 @@ export function DetectiveApp() {
           totalCases={PATENT_CASES.length}
           onCaseComplete={completeCase}
         />
-      ) : (
-        <IntroScreen onStart={() => setStarted(true)} />
-      )}
+      ) : null}
+      {view === "intro" ? <IntroScreen onStart={() => setView("cases")} /> : null}
+      {view === "complete" ? (
+        <CompletionScreen
+          completedCases={PATENT_CASES.length}
+          onRestart={() => {
+            setCaseIndex(0);
+            setView("intro");
+          }}
+        />
+      ) : null}
 
       <InfoDialog title="활동 안내" open={dialog === "guide"} onClose={() => setDialog(null)}>
         <ol className="guide-list">

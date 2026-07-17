@@ -9,6 +9,7 @@
 .stage-track .current { color: var(--teal); }
 .stage-track .current span { border-color: var(--teal); background: var(--teal); color: white; }
 .stage-track .done span { border-color: var(--ink); background: var(--ink); color: white; }
+.stage-current-label { display: none; }
 .observe-stage, .choice-sheet, .reference-layout, .record-sheet { padding: clamp(24px, 4vw, 48px); border: 2px solid var(--border); border-radius: var(--radius-lg); background: rgba(255, 254, 251, .97); box-shadow: var(--shadow); }
 .section-intro h2, .choice-sheet h2, .reference-intro h2, .record-sheet h2 { margin-bottom: 10px; font-family: var(--font-serif); font-size: clamp(27px, 3vw, 42px); }
 .section-intro > p:last-child, .step-hint, .reference-intro > p:last-child { color: var(--ink-soft); }
@@ -41,6 +42,8 @@
 .choice-list { display: grid; gap: 12px; margin-top: 22px; }
 .choice-card { width: 100%; display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; padding: 17px 18px; border: 2px solid var(--border); border-radius: 14px; background: var(--white); color: var(--ink); text-align: left; cursor: pointer; }
 .choice-card:hover, .choice-card.selected { border-color: var(--teal); background: #f1fbfa; }
+.choice-card.selected.needs-review { border-color: var(--orange); background: var(--orange-light); }
+.choice-card.selected.supported { border-color: var(--success); background: #e9f6ef; }
 .choice-dot { width: 24px; height: 24px; margin-top: 2px; border: 2px solid var(--blue-line); border-radius: 50%; }
 .choice-card.selected .choice-dot { border: 7px solid var(--teal); }
 .choice-card strong, .choice-card small { display: block; }
@@ -53,6 +56,8 @@
 .reference-layout .invention-panel { grid-column: 1 / -1; }
 .reference-prompts { grid-column: 1 / -1; display: grid; gap: 16px; }
 .reference-card { min-width: 0; padding: 20px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--white); }
+.reference-card.needs-review { border-color: var(--orange); background: #fffaf7; }
+.reference-card.supported { border-color: var(--success); background: #f6fcf8; }
 .reference-card legend { padding: 0 8px; font-family: var(--font-serif); font-size: 21px; font-weight: 900; }
 .reference-card legend span { margin-right: 9px; color: var(--orange); }
 .status-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -60,6 +65,11 @@
 .status-buttons button.selected { background: var(--ink); color: white; }
 .scope-sentence { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--orange); background: var(--orange-light); font-weight: 750; }
 .scope-sentence.supported { border-color: var(--success); background: #eaf7f0; }
+.reference-progress { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr minmax(180px, 34%); align-items: center; gap: 20px; padding: 16px 18px; border: 1.5px solid var(--blue-line); border-radius: 14px; background: #edf5f9; }
+.reference-progress div { display: grid; gap: 2px; }
+.reference-progress span { color: var(--ink-soft); font-size: 15px; }
+.reference-progress progress { width: 100%; height: 14px; accent-color: var(--teal); }
+.reference-progress.complete { border-color: var(--success); background: #eaf7f0; }
 .reference-layout > .step-actions { grid-column: 1 / -1; }
 .record-sheet { position: relative; width: min(1050px, 100%); margin: 0 auto; }
 .record-stamp { position: absolute; top: 28px; right: 34px; padding: 9px 16px; border: 3px double var(--teal); color: var(--teal); font-family: var(--font-serif); font-weight: 900; transform: rotate(2deg); }

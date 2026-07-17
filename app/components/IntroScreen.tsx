@@ -22,7 +22,7 @@ const PRINCIPLES = [
 
 export function IntroScreen({ onStart }: IntroScreenProps) {
   return (
-    <main className="intro-main">
+    <main id="main-content" className="intro-main">
       <section className="intro-hero" aria-labelledby="intro-title">
         <div className="intro-copy">
           <p className="hand-note">탐구 노트</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CaseRecord, PatentCase, ReferenceStatus } from "../domain/types";
 import { ChoiceStep } from "./ChoiceStep";
 import { ComparisonRecord } from "./ComparisonRecord";
@@ -19,6 +19,17 @@ const STAGE_LABELS = ["관찰", "공통점", "차이점", "효과", "추가 자�
 export function CaseWorkspace({ caseData, caseIndex, totalCases, onCaseComplete }: CaseWorkspaceProps) {
   const [stage, setStage] = useState(0);
   const [record, setRecord] = useState<CaseRecord>({ referenceDecisions: {} });
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const heading = mainRef.current?.querySelector<HTMLElement>("[data-step-heading]");
+    if (!heading) return;
+
+    heading.focus({ preventScroll: true });
+    if (typeof heading.scrollIntoView === "function") {
+      heading.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }, [caseData.id, stage]);
 
   const updateReference = (promptId: string, status: ReferenceStatus) => {
     setRecord((current) => ({
@@ -36,7 +47,7 @@ export function CaseWorkspace({ caseData, caseIndex, totalCases, onCaseComplete 
   };
 
   return (
-    <main className="workspace-main">
+    <main id="main-content" className="workspace-main" ref={mainRef}>
       <div className="case-heading-row">
         <div>
           <p className="case-count">{caseIndex + 1} / {totalCases} 사건</p>
@@ -45,18 +56,25 @@ export function CaseWorkspace({ caseData, caseIndex, totalCases, onCaseComplete 
         </div>
         <ol className="stage-track" aria-label="활동 단계">
           {STAGE_LABELS.map((label, index) => (
-            <li key={label} className={index === stage ? "current" : index < stage ? "done" : ""}>
+            <li
+              key={label}
+              aria-current={index === stage ? "step" : undefined}
+              className={index === stage ? "current" : index < stage ? "done" : ""}
+            >
               <span>{index + 1}</span>{label}
             </li>
           ))}
         </ol>
+        <p className="stage-current-label" aria-live="polite">
+          현재 단계: <strong>{STAGE_LABELS[stage]}</strong>
+        </p>
       </div>
 
       {stage === 0 ? (
         <section className="observe-stage" aria-labelledby="observe-title">
           <div className="section-intro">
             <p className="step-kicker">1 · A와 B 관찰하기</p>
-            <h2 id="observe-title">두 자료를 나란히 살펴보세요.</h2>
+            <h2 id="observe-title" data-step-heading tabIndex={-1}>두 자료를 나란히 살펴보세요.</h2>
             <p>문제, 목적, 부품, 사용 방법, 가상 시험 관찰을 같은 종류끼리 비교해요.</p>
           </div>
           <div className="invention-grid">

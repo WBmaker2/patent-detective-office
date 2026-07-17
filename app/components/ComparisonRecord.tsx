@@ -18,7 +18,7 @@ export function ComparisonRecord({ caseData, record, isLast, onNextCase, onBack 
     <section className="record-sheet" aria-labelledby="record-title">
       <div className="record-stamp">자료 범위 확인</div>
       <p className="step-kicker">5 · 발명 비교 기록서</p>
-      <h2 id="record-title">{caseData.title}</h2>
+      <h2 id="record-title" data-step-heading tabIndex={-1}>{caseData.title}</h2>
       <p className="fiction-notice">이 기록의 A·B·C는 모두 학습을 위해 만든 가상 발명품이에요.</p>
 
       <dl className="record-list">
@@ -46,7 +46,7 @@ export function ComparisonRecord({ caseData, record, isLast, onNextCase, onBack 
       <div className="step-actions">
         <button type="button" className="secondary-button" onClick={onBack}>범위 기록 고치기</button>
         <button type="button" className="primary-button" onClick={onNextCase}>
-          {isLast ? "처음부터 다시 보기" : "다음 사건으로"}
+          {isLast ? "전체 활동 마치기" : "다음 사건으로"}
         </button>
       </div>
     </section>

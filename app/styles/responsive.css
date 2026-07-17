@@ -28,6 +28,7 @@
   .principle { padding: 18px; }
   .case-heading-row h1 { font-size: 29px; }
   .stage-track li { grid-template-columns: 30px; font-size: 0; }
+  .stage-current-label { display: block; width: 100%; margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; }
   .observe-stage, .choice-sheet, .reference-layout, .record-sheet { padding: 22px 17px; border-radius: 18px; }
   .invention-panel, .invention-panel.compact { display: block; padding: 17px; }
   .invention-heading { display: block; }
@@ -37,6 +38,7 @@
   .scope-bar { display: block; }
   .scope-bar strong { display: block; }
   .status-buttons { grid-template-columns: 1fr; }
+  .reference-progress { grid-template-columns: 1fr; gap: 10px; }
   .record-stamp { position: static; width: max-content; margin: 0 0 18px auto; }
   .record-list div { grid-template-columns: 1fr; }
   .step-actions { flex-direction: column-reverse; }
@@ -49,5 +51,4 @@
 
 @media (forced-colors: active) {
   .choice-card.selected, .status-buttons button.selected { outline: 4px solid Highlight; }
-  .shape { forced-color-adjust: none; }
 }
