@@ -1,5 +1,11 @@
 export const CHANGELOG = [
   {
+    date: "2026-08-15",
+    version: "1.4.0",
+    summary:
+      "12개 발명품 그림을 학습용 이미지 생성 모델로 새로 만들고, 고정·이동·회전·접힘 구조가 더 잘 보이게 했어요.",
+  },
+  {
     date: "2026-07-18",
     version: "1.3.0",
     summary:
