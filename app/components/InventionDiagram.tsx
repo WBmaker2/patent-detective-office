@@ -6,12 +6,18 @@ interface InventionDiagramProps {
 }
 
 export function InventionDiagram({ invention }: InventionDiagramProps) {
+  const pageBase =
+    (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/";
+  const imagePath = invention.imagePath.startsWith("/")
+    ? `${pageBase}${invention.imagePath.slice(1)}`
+    : invention.imagePath;
+
   return (
     <figure className="parts-diagram">
       <div className="invention-visual-frame">
         <img
           className="invention-visual"
-          src={invention.imagePath}
+          src={imagePath}
           alt={invention.imageAlt}
           width={900}
           height={900}
