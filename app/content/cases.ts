@@ -49,7 +49,7 @@ export const PATENT_CASES: PatentCase[] = [
     ],
     shared: {
       question: "A와 B가 모두 하려는 일은 무엇일까요?",
-      hint: "두 발명품의 ‘하려는 일(목적)’ 칸을 비교해요.",
+      hint: "두 발명품의 ‘하려는 일’ 칸을 비교해요.",
       evidenceReview: [{ label: "하려는 일", a: "여러 학용품을 칸으로 나누어 정리해요.", b: "여러 학용품을 칸으로 나누어 정리해요." }],
       reviewMessage: "A와 B의 ‘하려는 일’ 칸을 다시 보세요.",
       supportedId: "organize-sections",

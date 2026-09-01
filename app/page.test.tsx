@@ -32,7 +32,7 @@ describe("student activity", () => {
     expect(screen.getByRole("heading", { level: 1, name: /칸을 바꾸는 연필 정리통/ })).toBeVisible();
     expect(screen.getByRole("region", { name: "가상 발명품 A 자료" })).toBeVisible();
     expect(screen.getByRole("region", { name: "가상 발명품 B 자료" })).toBeVisible();
-    expect(screen.getAllByText("하려는 일(목적)")).toHaveLength(2);
+    expect(screen.getAllByText("하려는 일")).toHaveLength(2);
     expect(screen.getAllByText("직접 해 본 결과")).toHaveLength(2);
   });
 

@@ -23,7 +23,7 @@ export function ReferenceStep({ invention, prompts, values, onChange, onNext, on
       <div className="reference-intro">
         <p className="step-kicker">5 · 새 자료 C 살펴보기</p>
         <h2 id="reference-title" data-step-heading tabIndex={-1}>비교 자료가 하나 더 생겼어요.</h2>
-        <p>처음 쓴 답을 지울 필요는 없어요. C를 보고 더 정확하게 고쳐요.</p>
+        <p>처음 쓴 답을 지울 필요는 없어요. C 자료를 보고 답을 다시 살펴봐요.</p>
       </div>
       <InventionPanel invention={invention} compact />
       <div className="reference-prompts">
@@ -34,7 +34,7 @@ export function ReferenceStep({ invention, prompts, values, onChange, onNext, on
               className={`reference-card ${selected ? (selected === prompt.status ? "supported" : "needs-review") : ""}`}
               key={prompt.id}
             >
-              <legend><span>{index + 1}</span>{prompt.label}</legend>
+              <legend><span>{index + 1}</span>{" "}{prompt.label}</legend>
               <p>{prompt.evidence}</p>
               <div className="status-buttons">
                 {STATUSES.map((status) => (
@@ -69,7 +69,7 @@ export function ReferenceStep({ invention, prompts, values, onChange, onNext, on
       </div>
       <div className="step-actions">
         <button type="button" className="secondary-button" onClick={onBack}>결과로 돌아가기</button>
-        <button type="button" className="primary-button" disabled={!complete} onClick={onNext}>비교 기록서 만들기</button>
+        <button type="button" className="primary-button gi-pulse" disabled={!complete} onClick={onNext}>비교 기록서 만들기</button>
       </div>
     </section>
   );

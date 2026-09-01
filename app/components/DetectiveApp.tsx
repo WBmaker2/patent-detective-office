@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CHANGELOG } from "../content/changelog";
 import { PATENT_CASES } from "../content/cases";
 import { AppHeader } from "./AppHeader";
@@ -14,6 +14,13 @@ export function DetectiveApp() {
   const [caseIndex, setCaseIndex] = useState(0);
   const [dialog, setDialog] = useState<"guide" | "history" | null>(null);
   const caseData = PATENT_CASES[caseIndex];
+
+  useEffect(() => {
+    if (view === "intro") {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, [view]);
 
   const completeCase = () => {
     if (caseIndex === PATENT_CASES.length - 1) {
@@ -54,9 +61,9 @@ export function DetectiveApp() {
       <InfoDialog title="활동 안내" open={dialog === "guide"} onClose={() => setDialog(null)}>
         <ol className="guide-list">
           <li>A와 B의 문제·하려는 일·부품·쓰는 방법을 살펴봐요.</li>
-          <li>두 자료가 함께 뒷받침하는 공통점과 차이점을 골라요.</li>
+          <li>A와 B 자료에서 같은 점과 다른 점을 찾아 골라요.</li>
           <li>바뀐 부품과 직접 해 본 결과를 이어 봐요.</li>
-          <li>C를 본 뒤 처음 생각을 더 정확하게 고쳐요.</li>
+          <li>C 자료를 보고 처음 생각을 다시 살펴봐요.</li>
         </ol>
         <p className="dialog-boundary">자료가 부족하면 “아직 몰라요”라고 기록해도 정상적으로 완료할 수 있어요.</p>
       </InfoDialog>

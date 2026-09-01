@@ -20,7 +20,7 @@ export function InventionPanel({ invention, compact = false }: InventionPanelPro
       <InventionDiagram invention={invention} />
       <dl className="evidence-list">
         <div><dt>해결하려는 문제</dt><dd>{invention.problem}</dd></div>
-        <div><dt>하려는 일(목적)</dt><dd>{invention.purpose}</dd></div>
+        <div><dt>하려는 일</dt><dd>{invention.purpose}</dd></div>
         <div><dt>쓰는 방법</dt><dd>{invention.operation.join(" → ")}</dd></div>
         <div><dt>직접 해 본 결과</dt><dd>{invention.observations.join(" ")}</dd></div>
       </dl>

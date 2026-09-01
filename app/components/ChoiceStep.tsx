@@ -63,7 +63,7 @@ export function ChoiceStep({
       </div>
       <div className="step-actions">
         <button type="button" className="secondary-button" onClick={onBack}>{backLabel}</button>
-        <button type="button" className="primary-button" disabled={!supported} onClick={onNext}>{nextLabel}</button>
+        <button type="button" className="primary-button gi-pulse" disabled={!supported} onClick={onNext}>{nextLabel}</button>
       </div>
     </section>
   );

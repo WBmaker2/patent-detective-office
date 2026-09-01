@@ -45,7 +45,7 @@ export function ComparisonRecord({ caseData, record, isLast, onNextCase, onBack 
 
       <div className="step-actions">
         <button type="button" className="secondary-button" onClick={onBack}>C 자료 다시 보기</button>
-        <button type="button" className="primary-button" onClick={onNextCase}>
+        <button type="button" className="primary-button gi-pulse" onClick={onNextCase}>
           {isLast ? "전체 활동 마치기" : "다음 사건으로"}
         </button>
       </div>

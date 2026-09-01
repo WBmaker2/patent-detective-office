@@ -23,6 +23,12 @@ h1, h2, h3 { line-height: 1.25; }
 .primary-button { border: 2px solid #006669; background: var(--teal); color: white; box-shadow: 0 4px 0 #07595d; }
 .primary-button:hover:not(:disabled) { transform: translateY(-1px); background: #067276; }
 .secondary-button { border: 2px solid var(--ink); background: var(--white); color: var(--ink); }
+.gi-pulse:not(:disabled) { animation: gi-pulse 2.4s ease-in-out infinite; }
+@keyframes gi-pulse {
+  0%, 100% { box-shadow: 0 4px 0 #07595d, 0 0 0 0 rgba(255, 191, 71, 0); }
+  50% { box-shadow: 0 4px 0 #07595d, 0 0 0 8px rgba(255, 191, 71, .24); }
+}
+.gi-pulse:disabled { animation: none; }
 .step-actions { margin-top: 28px; display: flex; justify-content: space-between; gap: 16px; }
 .step-actions.single { justify-content: flex-end; }
 .dialog-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(5, 27, 46, .72); }

@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 interface CompletionScreenProps {
   completedCases: number;
   onRestart: () => void;
@@ -10,12 +12,24 @@ const LEARNINGS = [
 ];
 
 export function CompletionScreen({ completedCases, onRestart }: CompletionScreenProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+
+    heading.focus({ preventScroll: true });
+    if (typeof heading.scrollIntoView === "function") {
+      heading.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }, []);
+
   return (
     <main id="main-content" className="completion-main">
       <section className="completion-sheet" aria-labelledby="completion-title">
         <div className="completion-seal" aria-hidden="true">완료</div>
         <p className="step-kicker">탐정 활동 완료</p>
-        <h1 id="completion-title" data-step-heading tabIndex={-1}>
+        <h1 ref={headingRef} id="completion-title" data-step-heading tabIndex={-1}>
           네 사건의 비교를 모두 마쳤어요!
         </h1>
         <p className="completion-count">{completedCases}개 사건 완료</p>
@@ -35,7 +49,7 @@ export function CompletionScreen({ completedCases, onRestart }: CompletionScreen
           <p>이 활동만으로 진짜 특허인지, 다른 특허를 따라 했는지 알 수 없어요.</p>
         </div>
 
-        <button type="button" className="primary-button" onClick={onRestart}>
+        <button type="button" className="primary-button gi-pulse" onClick={onRestart}>
           처음부터 다시 탐구하기
         </button>
       </section>

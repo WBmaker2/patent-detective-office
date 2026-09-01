@@ -82,7 +82,7 @@ export function CaseWorkspace({ caseData, caseIndex, totalCases, onCaseComplete 
             <InventionPanel invention={caseData.inventions[1]} />
           </div>
           <div className="scope-bar"><strong>지금 보고 있는 자료</strong>A와 B 자료만 보고 있어요.</div>
-          <div className="step-actions single"><button type="button" className="primary-button" onClick={() => setStage(1)}>공통점 찾기</button></div>
+          <div className="step-actions single"><button type="button" className="primary-button gi-pulse" onClick={() => setStage(1)}>공통점 찾기</button></div>
         </section>
       ) : null}
 

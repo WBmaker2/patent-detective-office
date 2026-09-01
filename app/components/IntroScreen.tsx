@@ -33,7 +33,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
           <p className="intro-summary">
             A와 B를 비교해요. 그다음 새 자료 C를 보고 생각을 고쳐요.
           </p>
-          <button type="button" className="primary-button hero-button" onClick={onStart}>
+          <button type="button" className="primary-button hero-button gi-pulse" onClick={onStart}>
             비교 활동 시작하기
           </button>
         </div>
